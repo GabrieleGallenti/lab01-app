@@ -8,7 +8,7 @@ Instrumentator().instrument(app).expose(app)
 
 @app.get("/work")
 def work():
-    raise HTTPException(status_code=500)
+    return {"ok": True}
 
 @app.get("/health")
 def health():
