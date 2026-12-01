@@ -74,6 +74,13 @@ jobs:
     needs: publish
     runs-on: ubuntu-latest
     steps:
+      - uses: sigstore/cosign-installer@v3
+      - name: Verifica firma e SBOM prima di promuovere
+        run: |
+          IMG=ghcr.io/${GITHUB_REPOSITORY,,}:${{ github.sha }}
+          cosign verify --certificate-identity-regexp "https://github.com/${GITHUB_REPOSITORY}/.*" --certificate-oidc-issuer https://token.actions.githubusercontent.com $IMG > /dev/null
+          cosign verify-attestation --type cyclonedx --certificate-identity-regexp "https://github.com/${GITHUB_REPOSITORY}/.*" --certificate-oidc-issuer https://token.actions.githubusercontent.com $IMG > /dev/null
+          echo "Firma e SBOM verificati"
       - uses: actions/checkout@v4
         with:
           repository: GabrieleGallenti/gitops-config
