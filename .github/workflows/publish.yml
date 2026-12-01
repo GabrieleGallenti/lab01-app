@@ -66,7 +66,7 @@ jobs:
       - name: Allega l'SBOM all'immagine (attestazione firmata)
         run: cosign attest --yes --predicate sbom.cdx.json --type cyclonedx ${{ env.IMAGE }}@${{ steps.push.outputs.digest }}
       - name: Provenienza della build (GitHub attestations)
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@v4
         with:
           subject-name: ${{ env.IMAGE }}
           subject-digest: ${{ steps.push.outputs.digest }}
