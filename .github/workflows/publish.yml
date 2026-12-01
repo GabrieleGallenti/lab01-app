@@ -13,7 +13,7 @@ jobs:
       id-token: write
       attestations: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Nome immagine in minuscolo
         run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
       - uses: docker/setup-buildx-action@v3
@@ -83,7 +83,7 @@ jobs:
           cosign verify --certificate-identity-regexp "https://github.com/${GITHUB_REPOSITORY}/.*" --certificate-oidc-issuer https://token.actions.githubusercontent.com $IMG > /dev/null
           cosign verify-attestation --type cyclonedx --certificate-identity-regexp "https://github.com/${GITHUB_REPOSITORY}/.*" --certificate-oidc-issuer https://token.actions.githubusercontent.com $IMG > /dev/null
           echo "Firma e SBOM verificati"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: GabrieleGallenti/gitops-config
           token: ${{ secrets.GITOPS_TOKEN }}
