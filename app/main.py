@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 from prometheus_fastapi_instrumentator import Instrumentator
 
 app = FastAPI()
@@ -8,7 +8,7 @@ Instrumentator().instrument(app).expose(app)
 
 @app.get("/work")
 def work():
-    raise HTTPException(status_code=500)
+    return {"ok": True}
 
 @app.get("/health")
 def health():
