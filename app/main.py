@@ -12,4 +12,4 @@ def work():
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "version": "1.1"}
+    return {"status": "ok", "version": "1.2"}

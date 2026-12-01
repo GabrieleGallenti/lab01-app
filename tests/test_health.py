@@ -4,4 +4,4 @@ from app.main import app
 
 
 def test_health():
-    assert TestClient(app).get("/health").json() == {"status": "ok", "version": "1.1"}
+    assert TestClient(app).get("/health").json() == {"status": "ok", "version": "1.2"}
