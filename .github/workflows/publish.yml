@@ -9,6 +9,7 @@ jobs:
       contents: read
       packages: write
       id-token: write
+      attestations: write
     steps:
       - uses: actions/checkout@v4
       - name: Nome immagine in minuscolo
@@ -53,6 +54,21 @@ jobs:
       - uses: sigstore/cosign-installer@v3
       - name: Firma l'immagine
         run: cosign sign --yes ${{ env.IMAGE }}@${{ steps.push.outputs.digest }}
+      - name: SBOM (CycloneDX)
+        uses: anchore/sbom-action@v0
+        with:
+          image: ${{ env.IMAGE }}@${{ steps.push.outputs.digest }}
+          format: cyclonedx-json
+          output-file: sbom.cdx.json
+          upload-artifact: true
+      - name: Allega l'SBOM all'immagine (attestazione firmata)
+        run: cosign attest --yes --predicate sbom.cdx.json --type cyclonedx ${{ env.IMAGE }}@${{ steps.push.outputs.digest }}
+      - name: Provenienza della build (GitHub attestations)
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
 
   promote:
     needs: publish
