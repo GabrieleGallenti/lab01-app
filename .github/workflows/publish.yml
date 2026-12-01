@@ -64,7 +64,7 @@ jobs:
           token: ${{ secrets.GITOPS_TOKEN }}
       - name: Aggiorna il tag immagine
         run: |
-          sed -i 's|tag: ".*"|tag: "${{ github.sha }}"|' apps/base/api/release.yaml
+          sed -i 's|value: ".*" # image-tag|value: "${{ github.sha }}" # image-tag|' apps/overlays/dev/kustomization.yaml
       - uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.GITOPS_TOKEN }}
