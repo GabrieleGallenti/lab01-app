@@ -1,0 +1,9 @@
+name: qualita
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  qualita:
+    uses: ./.github/workflows/golden-ci.yml
+    with:
+      python-version: "3.12"
